@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.chunshui.phit.iss_creativetab_fix.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "HandleClientSyncMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "verbose": true,
+  "minVersion": "0.8.5",
+  "refmap": "mixins.iss_creativetab_fix.refmap.json"
+}

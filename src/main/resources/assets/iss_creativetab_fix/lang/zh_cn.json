@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.iss_creativetab_fix.title": "ISS卷轴分类设置",
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category": "使用自定义分类逻辑",
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "在modifier.json文件中，大括号下的值决定Section的名称，内部的列表决定当前Section下的所有法术卷轴"
+}

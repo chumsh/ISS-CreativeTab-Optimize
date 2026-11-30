@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.iss_creativetab_fix.title": "ISS Category Configs",
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category": "Use custom category logic",
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "In the modifier.json file, the values under the curly braces determine the name of the Section, and the list inside determines all the spell scrolls under that Section."
+}
