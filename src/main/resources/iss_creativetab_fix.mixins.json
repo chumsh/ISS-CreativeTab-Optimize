@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.chunshui.phit.iss_creativetab_fix.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "HandleClientSyncMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

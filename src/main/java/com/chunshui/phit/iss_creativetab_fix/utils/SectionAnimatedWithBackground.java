@@ -1,4 +1,4 @@
-package com.chunshui.phit.iss_creativetab_fix;
+package com.chunshui.phit.iss_creativetab_fix.utils;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.mcexpanded.fancytabsections.Section.AbstractSectionWithTitle;

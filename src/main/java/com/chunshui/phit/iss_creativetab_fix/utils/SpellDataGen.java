@@ -1,14 +1,12 @@
-package com.chunshui.phit.iss_creativetab_fix;
+package com.chunshui.phit.iss_creativetab_fix.utils;
 
+import com.chunshui.phit.iss_creativetab_fix.PhiTsISSCreativeTabOptimize;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.IOException;
@@ -25,9 +23,9 @@ public class SpellDataGen {
 
     private static final Path FILE = FMLPaths.CONFIGDIR.get()
             .resolve(PhiTsISSCreativeTabOptimize.MODID)
-            .resolve("all_spells.json");
+            .resolve("modifier.json");
 
-    static Type type = new TypeToken<Map<String, List<String>>>() {}.getType();
+   static Type type = new TypeToken<Map<String, List<String>>>() {}.getType();
 
     public static void generate (Map<String, List<String>> result) {
         try {
@@ -40,15 +38,16 @@ public class SpellDataGen {
             );
         }
     }
-    public static NonNullList<SchoolType> decodeForSchool() {
+    public static NonNullList<String> decodeForSectionName() {
         try {
             if (!Files.exists(FILE)) return null;
             String json = Files.readString(FILE);
             Map<String, List<String>> map = GSON.fromJson(json, type);
             if (map == null) return null;
-            NonNullList<SchoolType> schools = NonNullList.create();
-            map.forEach((id, list) -> schools.add(SchoolRegistry.getSchool(ResourceLocation.parse(id))));
-            return schools;
+            NonNullList<String> names = NonNullList.create();
+
+            map.forEach((name, list) -> names.add(name));
+            return names;
         } catch (IOException e) {
             throw new RuntimeException(
                     "Failed to decodeForSpell spell data!",
@@ -58,14 +57,14 @@ public class SpellDataGen {
     }
 
 
-    public static NonNullList<AbstractSpell> decodeForSpell(String school){
+    public static NonNullList<AbstractSpell> decodeForSpell(String name){
         try {
             if (!Files.exists(FILE)) return null;
             String json = Files.readString(FILE);
             Map<String, List<String>> map = GSON.fromJson(json, type);
             if (map == null) return null;
             NonNullList<AbstractSpell> spells = NonNullList.create();
-            List<String> list = map.get(school);
+            List<String> list = map.get(name);
             if (list == null) return null;
             list.forEach(id -> spells.add(SpellRegistry.getSpell(id)));
             return spells;

@@ -1,5 +1,6 @@
-package com.chunshui.phit.iss_creativetab_fix;
+package com.chunshui.phit.iss_creativetab_fix.utils;
 
+import com.chunshui.phit.iss_creativetab_fix.PhiTsISSCreativeTabOptimize;
 import net.minecraft.resources.ResourceLocation;
 
 public class Resources {
