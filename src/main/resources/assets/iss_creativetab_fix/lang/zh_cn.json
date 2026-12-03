@@ -1,5 +1,9 @@
 {
   "text.autoconfig.iss_creativetab_fix.title": "ISS卷轴分类设置",
   "text.autoconfig.iss_creativetab_fix.option.use_custom_category": "使用自定义分类逻辑",
-  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "在modifier.json文件中，大括号下的值决定Section的名称，内部的列表决定当前Section下的所有法术卷轴"
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "在modifier.json文件中，大括号下的值决定Section的名称，内部的列表决定当前Section下的所有法术卷轴",
+  "text.autoconfig.iss_creativetab_fix.option.use_i18n": "使用本地化",
+  "text.autoconfig.iss_creativetab_fix.option.use_i18n.@Tooltip": "一旦启用，它将允许你使用 'iss_creativetab_fix.自定义文本'作为本地化键进行翻译",
+  "text.autoconfig.iss_creativetab_fix.option.update_spell": "更新法术",
+  "text.autoconfig.iss_creativetab_fix.option.update_spell.@Tooltip": "如果允许，那么原来的配置文件将会被更新并替换"
 }

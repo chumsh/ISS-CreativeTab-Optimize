@@ -1,5 +1,9 @@
 {
   "text.autoconfig.iss_creativetab_fix.title": "ISS Category Configs",
   "text.autoconfig.iss_creativetab_fix.option.use_custom_category": "Use custom category logic",
-  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "In the modifier.json file, the values under the curly braces determine the name of the Section, and the list inside determines all the spell scrolls under that Section."
+  "text.autoconfig.iss_creativetab_fix.option.use_custom_category.@Tooltip": "In the modifier.json file, the values under the curly braces determine the name of the Section, and the list inside determines all the spell scrolls under that Section.",
+  "text.autoconfig.iss_creativetab_fix.option.use_i18n": "Enable i18n",
+  "text.autoconfig.iss_creativetab_fix.option.use_i18n.@Tooltip": "Once enabled, it will allow you to use 'iss_creativetab_fix.' + your custom text as a localized translation.",
+  "text.autoconfig.iss_creativetab_fix.option.update_spell": "Update Spells",
+  "text.autoconfig.iss_creativetab_fix.option.update_spell.@Tooltip": "If true, the config file will update."
 }

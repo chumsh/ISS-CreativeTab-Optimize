@@ -6,7 +6,16 @@ import me.shedaniel.autoconfig.annotation.ConfigEntry;
 
 @me.shedaniel.autoconfig.annotation.Config(name = PhiTsISSCreativeTabOptimize.MODID)
 public class Config implements ConfigData {
-    @ConfigEntry.Category("use_custom_category")
+    @ConfigEntry.Category("custom_category_config")
     @ConfigEntry.Gui.Tooltip
     public boolean use_custom_category = false;
+
+    @ConfigEntry.Category("custom_category_config")
+    @ConfigEntry.Gui.Tooltip
+    public boolean update_spell = false;
+
+    @ConfigEntry.Category("custom_category_config")
+    @ConfigEntry.Gui.Tooltip
+    public boolean use_i18n = false;
+
 }

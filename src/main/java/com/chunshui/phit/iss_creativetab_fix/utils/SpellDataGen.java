@@ -21,7 +21,7 @@ public class SpellDataGen {
             .setPrettyPrinting()
             .create();
 
-    private static final Path FILE = FMLPaths.CONFIGDIR.get()
+    public static final Path FILE = FMLPaths.CONFIGDIR.get()
             .resolve(PhiTsISSCreativeTabOptimize.MODID)
             .resolve("modifier.json");
 
