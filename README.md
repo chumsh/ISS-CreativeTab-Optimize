@@ -12,3 +12,7 @@ Required
 | Neoforge: 1.21.1-21.1.248 or above |
 | Iron's SpellBooks: 3.16.1 or above |
 
+---
+Copyright (c) The Simulated Team / The Creators of Aeronautics
+
+Copyright (c) 2026 Kaupenjoe

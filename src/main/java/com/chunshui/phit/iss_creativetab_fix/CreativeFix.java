@@ -1,6 +1,7 @@
 package com.chunshui.phit.iss_creativetab_fix;
 
 import com.chunshui.phit.iss_creativetab_fix.events.JsonClientSyncComplete;
+import com.chunshui.phit.iss_creativetab_fix.utils.GetComponent;
 import com.chunshui.phit.iss_creativetab_fix.utils.Resources;
 import com.chunshui.phit.iss_creativetab_fix.utils.SectionAnimatedWithBackground;
 import com.chunshui.phit.iss_creativetab_fix.utils.SpellDataGen;
@@ -16,6 +17,7 @@ import net.mcexpanded.fancytabsections.FancyTabSections;
 import net.mcexpanded.fancytabsections.Section.SectionTextured;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,16 +25,20 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static com.chunshui.phit.iss_creativetab_fix.utils.SpellDataGen.FILE;
 
 @EventBusSubscriber(modid = PhiTsISSCreativeTabOptimize.MODID)
 public class CreativeFix {
     @SubscribeEvent
     public static void configGen(FMLLoadCompleteEvent event) {
         event.enqueueWork(() -> {
+            if (Files.exists(FILE) && !Config.UPDATE_SPELL.get()) return;
             List<AbstractSpell> spells = SpellRegistry.getEnabledSpells();
             Map<String, List<String>> map = new HashMap<>();
             spells.forEach(spell -> {
@@ -92,7 +98,7 @@ public class CreativeFix {
         if (FancyTabSections.getSection(PhiTsISSCreativeTabOptimize.id(schoolType.getId().getPath())) != null) return;
         SectionAnimatedWithBackground section = new SectionAnimatedWithBackground(PhiTsISSCreativeTabOptimize.id(schoolType.getId().getPath()), Resources.BACKGROUND, Resources.FOREGROUND, schoolType.getTargetingColor())
                 .setFrames(50)
-                .setFrameTimeInMS(80)
+                .setFrameTimeInMS(70)
                 .setTitle(schoolType.getDisplayName())
                 .setTextColor(Utils.packRGB(schoolType.getTargetingColor()))
                 .setRenderTitle(true)
@@ -101,8 +107,8 @@ public class CreativeFix {
     }
 
     public static SectionTextured construct(String name) {
-        return new SectionTextured(PhiTsISSCreativeTabOptimize.id(name))
-                .setTitle(name)
+        return new SectionTextured(PhiTsISSCreativeTabOptimize.id(String.valueOf(name.hashCode())))
+                .setTitle(Config.USE_I18N.get() ? GetComponent.getTranslation(name) : Component.literal(name))
                 .setTextureRaw(Resources.BACKGROUND)
                 .setRenderTitle(true)
                 .setCentered(true);

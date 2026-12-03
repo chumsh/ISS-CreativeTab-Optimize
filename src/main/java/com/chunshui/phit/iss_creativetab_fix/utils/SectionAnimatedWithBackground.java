@@ -1,6 +1,7 @@
 package com.chunshui.phit.iss_creativetab_fix.utils;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import io.redspace.ironsspellbooks.api.util.Utils;
 import net.mcexpanded.fancytabsections.Section.AbstractSectionWithTitle;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,6 +18,7 @@ public class SectionAnimatedWithBackground extends AbstractSectionWithTitle<Sect
     final float red;
     final float green;
     final float blue;
+    final int rgb;
 
     public SectionAnimatedWithBackground(ResourceLocation id, ResourceLocation background, ResourceLocation foreground, Vector3f rgb) {
         super(id);
@@ -25,13 +27,13 @@ public class SectionAnimatedWithBackground extends AbstractSectionWithTitle<Sect
         red = rgb.x;
         green = rgb.y;
         blue = rgb.z;
-
+        this.rgb = Utils.packRGB(rgb);
 
     }
     @Override
     public void render(GuiGraphics guiGraphics, Font font, int topLeftX, int topLeftY) {
         long currentTimeMs = System.currentTimeMillis();
-        int currentFrame = (int) ((currentTimeMs / (long)frameTimeInMS) % frames);
+        int currentFrame = (int) ((currentTimeMs / (long)frameTimeInMS + rgb) % frames);
 
         guiGraphics.flush();
 
@@ -66,8 +68,7 @@ public class SectionAnimatedWithBackground extends AbstractSectionWithTitle<Sect
         return this;
     }
 
-    public SectionAnimatedWithBackground setFrameTimeInMS(float frameTimeInMS)
-    {
+    public SectionAnimatedWithBackground setFrameTimeInMS(float frameTimeInMS) {
         this.frameTimeInMS = frameTimeInMS;
         return this;
     }

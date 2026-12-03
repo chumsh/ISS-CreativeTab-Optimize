@@ -10,6 +10,16 @@ public class Config {
             .comment()
             .define("use_custom_category", false);
 
+    public static final ModConfigSpec.BooleanValue UPDATE_SPELL = BUILDER
+            .translation("iss_creativetab_fix.configuration.update_spell")
+            .comment()
+            .define("update_spell", false);
+
+    public static final ModConfigSpec.BooleanValue USE_I18N = BUILDER
+            .translation("iss_creativetab_fix.configuration.use_i18n")
+            .comment()
+            .define("use_i18n", false);
+
 
     static final ModConfigSpec SPEC = BUILDER.build();
 }
