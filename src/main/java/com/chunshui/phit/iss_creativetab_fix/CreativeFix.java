@@ -14,6 +14,7 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.registries.CreativeTabRegistry;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import net.mcexpanded.fancytabsections.FancyTabSections;
+import net.mcexpanded.fancytabsections.Section.Section;
 import net.mcexpanded.fancytabsections.Section.SectionTextured;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
@@ -74,28 +75,27 @@ public class CreativeFix {
                     FancyTabSections.addSection(IronsSpellbooks.id("spellbook_scrolls"), section);
                 });
             }
-        } else {
-            SpellRegistry.getEnabledSpells().forEach(spell -> {
-                List<ItemStack> itemStacks = new ArrayList<>(List.of());
-                for (int i = spell.getMinLevel(); i <= spell.getMaxLevel(); i++) {
-                    var itemstack = new ItemStack(ItemRegistry.SCROLL.get());
-                    ISpellContainer.createScrollContainer(spell, i, itemstack);
-                    itemStacks.add(itemstack);
-                }
-                if (FancyTabSections.getSection(PhiTsISSCreativeTabOptimize.id(spell.getSchoolType().getId().getPath())) == null)
-                    construct(spell.getSchoolType());
-                else FancyTabSections.getSection(PhiTsISSCreativeTabOptimize.id(spell.getSchoolType().getId().getPath())).add(itemStacks);
-            });
-            FancyTabSections.getSections(CreativeTabRegistry.SCROLLS_TAB.get()).forEach(section -> {
-                if (Minecraft.getInstance().level != null) {
-                    section.items().resolveStacks(Minecraft.getInstance().level.registryAccess());
-                }
-            });
-        }
+        } SpellRegistry.getEnabledSpells().forEach(spell -> {
+            NonNullList<ItemStack> itemStacks = NonNullList.create();
+            for (int i = spell.getMinLevel(); i <= spell.getMaxLevel(); i++) {
+                var itemstack = new ItemStack(ItemRegistry.SCROLL.get());
+                ISpellContainer.createScrollContainer(spell, i, itemstack);
+                itemStacks.add(itemstack);
+            }
+            Section<?> section = getSection(spell.getSchoolType());
+            if (section == null) construct(spell.getSchoolType()).add(itemStacks);
+            else section.add(itemStacks);
+        });
+        FancyTabSections.getSections(CreativeTabRegistry.SCROLLS_TAB.get()).forEach(section -> {
+            if (Minecraft.getInstance().level != null) {
+                section.items().resolveStacks(Minecraft.getInstance().level.registryAccess());
+            }
+        });
     }
 
-    public static void construct(SchoolType schoolType) {
-        if (FancyTabSections.getSection(PhiTsISSCreativeTabOptimize.id(schoolType.getId().getPath())) != null) return;
+    public static Section<?> construct(SchoolType schoolType) {
+        Section<?> origin = getSection(schoolType);
+        if (origin != null) return origin;
         SectionAnimatedWithBackground section = new SectionAnimatedWithBackground(PhiTsISSCreativeTabOptimize.id(schoolType.getId().getPath()), Resources.BACKGROUND, Resources.FOREGROUND, schoolType.getTargetingColor())
                 .setFrames(50)
                 .setFrameTimeInMS(70)
@@ -104,6 +104,7 @@ public class CreativeFix {
                 .setRenderTitle(true)
                 .setCentered(true);
         FancyTabSections.addSection(IronsSpellbooks.id("spellbook_scrolls"), section);
+        return section;
     }
 
     public static SectionTextured construct(String name) {
@@ -112,6 +113,10 @@ public class CreativeFix {
                 .setTextureRaw(Resources.BACKGROUND)
                 .setRenderTitle(true)
                 .setCentered(true);
+    }
+
+    private static Section<?> getSection(SchoolType schoolType) {
+        return FancyTabSections.getSection(PhiTsISSCreativeTabOptimize.id(schoolType.getId().getPath()));
     }
 
 
